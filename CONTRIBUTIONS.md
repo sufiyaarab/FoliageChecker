@@ -8,7 +8,7 @@ Each member keeps their own rows up to date. Entries must match the Git history.
 
 | Member | Commit author names in `git log` |
 |---|---|
-| Sufiya Arab | `Sufiya`, `sufiya` (also merges PRs #1 to #6). Early data-pipeline and training commits were generated with Claude and show the author `friend` or `Claude` (see the AI disclosure below). |
+| Sufiya Arab | `Sufiya`, `sufiya` (also merges PRs #1 to #6). Early data-pipeline and training commits were generated with Claude (see the AI disclosure below). |
 | Chimamaka Okechukwu | `Amaka-Okechukwu` |
 | Julian Olano Medina | `Cognizaunce`, `Dell` (same GitHub account, two machines) |
 
