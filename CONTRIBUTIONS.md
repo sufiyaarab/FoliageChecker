@@ -3,33 +3,48 @@
 Team: Group 1 (FoliageCheck): Sufiya Arab, Chimamaka (Amaka) Okechukwu, Julian Olano Medina.
 
 Each member keeps their own rows up to date. Entries must match the Git history.
-Rows marked TODO still need to be filled in by that member.
+
+## Git identities
+
+| Member | Commit author names in `git log` |
+|---|---|
+| Sufiya Arab | `Sufiya`, `sufiya` (also merges PRs #1 to #6). Early data-pipeline and training commits were generated with Claude and show the author `friend` or `Claude` (see the AI disclosure below). |
+| Chimamaka Okechukwu | `Amaka-Okechukwu` |
+| Julian Olano Medina | `Cognizaunce`, `Dell` (same GitHub account, two machines) |
 
 ## Milestone 1: Proposal (Nov 2)
 
 | Member | Owned |
 |---|---|
-| Sufiya Arab | TODO (Sufiya) |
-| Chimamaka Okechukwu | TODO (Amaka) |
-| Julian Olano Medina | TODO (Julian) |
+| Sufiya Arab | Co-wrote the proposal; work divided equally between all three members. |
+| Chimamaka Okechukwu | Co-wrote the proposal; work divided equally between all three members. |
+| Julian Olano Medina | Co-wrote the proposal; work divided equally between all three members. |
 
 ## Milestone 2: Technical checkpoint (Nov 22)
 
 | Member | Files / experiments | Report sections |
 |---|---|---|
-| Sufiya Arab | Data download and tomato dataset build (`download_data.py`, `build_tomato_dataset.py`), FieldPlant label mapping, split manifests, MobileNetV3 PlantVillage baseline (`experiments/plantvillage_mobilenetv3`), FieldPlant fine-tune support (`--init_from`). TODO (Sufiya): confirm and add anything missing. | TODO (Sufiya) |
-| Chimamaka Okechukwu | `pytorch/vision/plot_learning_curve.py` and `learning_curve.png` for the baseline run. | Section 5 (remaining work, risks, timeline) and Section 6 (contributions). |
-| Julian Olano Medina | TODO (Julian): list your files and experiments. | TODO (Julian) |
+| Sufiya Arab | Data download and tomato dataset build (`download_data.py`, `build_tomato_dataset.py`), FieldPlant label mapping (`tomato_label_map.json`), split manifests (`data/*/split_manifest.json`). Pretrained MobileNetV3/EfficientNet-B0 model and macro-F1 metrics (`model/net.py`, `utils.py`, `train.py`). Trained and evaluated the MobileNetV3 PlantVillage baseline (`experiments/plantvillage_mobilenetv3`). FieldPlant fine-tune support (`train.py --init_from`, `evaluate.py --tag`). Merged team branches (PRs #1 to #6). | Co-wrote the checkpoint report; sections divided equally between all three members. |
+| Chimamaka Okechukwu | `plot_learning_curve.py` and `learning_curve.png` for the baseline run. `val_metrics_table.py` (validation accuracy and macro precision/recall/F1 table). `CONTRIBUTIONS.md`. | Co-wrote the checkpoint report; sections divided equally between all three members. |
+| Julian Olano Medina | Ran the FieldPlant fine-tune (`experiments/fieldplant_finetune_mobilenetv3`) and the lab-to-field and forgetting evaluations (`metrics_test_best_fieldplant.json`, `metrics_test_best_plantvillage.json`). Joint PlantVillage + FieldPlant training (`build_joint_dataset.py`, `experiments/joint_mobilenetv3`). OOD scoring script (`ood_eval.py`: MSP vs energy, AUROC, FPR@95TPR). Report figures (`plot_results.py`, `plots/fig1` to `fig5`). Committed the trained checkpoints, and fixed `download_data.py` and `requirements.txt`. | Co-wrote the checkpoint report; sections divided equally between all three members. |
 
 ## Milestone 3: Final submission (Dec 4)
 
 | Member | Planned ownership |
 |---|---|
-| Sufiya Arab | TODO |
+| Sufiya Arab | To be assigned. |
 | Chimamaka Okechukwu | Lab-to-field test on FieldPlant, evaluation metrics and plots. |
-| Julian Olano Medina | TODO |
+| Julian Olano Medina | To be assigned. |
 
 ## Generative AI disclosure
 
 Chimamaka Okechukwu used Claude (Anthropic) for guidance on Git/GitHub workflow, for explaining the project
 guidelines and results, and for drafting `plot_learning_curve.py`, which she reviewed and ran herself.
+
+Sufiya Arab used Claude (Anthropic) to draft the data pipeline (`download_data.py`, `build_tomato_dataset.py`) and the
+training changes (pretrained backbones, macro-F1, `--init_from`). She reviewed the code, ran the dataset builds and
+the baseline training on her own machine, and committed the results. Commits authored `friend` / `Claude` come from this.
+
+Julian Olano Medina used Claude (Anthropic) to draft his code (FieldPlant fine-tune and joint training runs,
+`build_joint_dataset.py`, `ood_eval.py`, `plot_results.py`). He reviewed it, ran every experiment on his own machine,
+and committed the results.
