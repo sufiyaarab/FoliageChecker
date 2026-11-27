@@ -1,0 +1,15 @@
+{
+  "model_dir": "experiments/fieldplant_finetune_mobilenetv3",
+  "dataset": "plantvillage",
+  "n_bins": 15,
+  "val_count": 2723,
+  "test_count": 2723,
+  "temperature_fit_on_val": 1.8938355445861816,
+  "test_accuracy": 0.6610355973243713,
+  "test_ece_before": 0.15148494081531338,
+  "test_ece_after": 0.026825879260301153,
+  "test_nll_before": 1.2972142696380615,
+  "test_nll_after": 1.0574874877929688,
+  "test_mean_confidence_before": 0.8125205039978027,
+  "test_mean_confidence_after": 0.6562606692314148
+}

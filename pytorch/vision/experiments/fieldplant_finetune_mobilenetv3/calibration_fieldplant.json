@@ -1,0 +1,15 @@
+{
+  "model_dir": "experiments/fieldplant_finetune_mobilenetv3",
+  "dataset": "fieldplant",
+  "n_bins": 15,
+  "val_count": 115,
+  "test_count": 133,
+  "temperature_fit_on_val": 1.3241091966629028,
+  "test_accuracy": 0.8421052694320679,
+  "test_ece_before": 0.09226300550582714,
+  "test_ece_after": 0.0914796236762427,
+  "test_nll_before": 0.42576274275779724,
+  "test_nll_after": 0.4068581163883209,
+  "test_mean_confidence_before": 0.8939784169197083,
+  "test_mean_confidence_after": 0.852397084236145
+}
