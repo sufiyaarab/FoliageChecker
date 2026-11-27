@@ -1,0 +1,33 @@
+{
+  "id_test_count": 133,
+  "ood_count": 1236,
+  "ood_per_crop_count": {
+    "cassava": 402,
+    "corn": 834
+  },
+  "msp": {
+    "auroc": 0.6900503686400468,
+    "fpr_at_95tpr": 0.8236245954692557,
+    "threshold_from_val": 0.5489349961280823,
+    "test_tomato_kept": 0.9548872180451128,
+    "ood_rejected": 0.10841423948220065,
+    "auroc_per_crop": {
+      "cassava": 0.7154453297422662,
+      "corn": 0.6778096319936532
+    }
+  },
+  "energy": {
+    "auroc": 0.6801773852105993,
+    "fpr_at_95tpr": 0.8268608414239482,
+    "threshold_from_val": 4.2466301918029785,
+    "test_tomato_kept": 0.9774436090225563,
+    "ood_rejected": 0.11488673139158576,
+    "auroc_per_crop": {
+      "cassava": 0.715969027045225,
+      "corn": 0.6629252988586575
+    }
+  },
+  "model_dir": "experiments/fieldplant_finetune_mobilenetv3",
+  "dataset": "fieldplant",
+  "keep_rate": 0.95
+}

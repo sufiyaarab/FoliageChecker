@@ -1,0 +1,134 @@
+file,true,true_name,pred,pred_name,confidence,energy,correct
+2_fieldplant_000684.jpg,2,Late blight,2,Late blight,1.0000,16.9716,1
+2_fieldplant_000685.jpg,2,Late blight,2,Late blight,1.0000,19.5180,1
+2_fieldplant_000686.jpg,2,Late blight,2,Late blight,1.0000,17.8787,1
+2_fieldplant_000687.jpg,2,Late blight,2,Late blight,1.0000,15.6597,1
+2_fieldplant_000688.jpg,2,Late blight,2,Late blight,1.0000,14.9088,1
+2_fieldplant_000690.jpg,2,Late blight,2,Late blight,1.0000,20.4672,1
+2_fieldplant_000695.jpg,2,Late blight,2,Late blight,0.9943,7.8703,1
+2_fieldplant_000697.jpg,2,Late blight,2,Late blight,1.0000,15.4877,1
+2_fieldplant_000698.jpg,2,Late blight,2,Late blight,1.0000,18.1538,1
+2_fieldplant_000700.jpg,2,Late blight,2,Late blight,0.9999,11.7840,1
+2_fieldplant_000701.jpg,2,Late blight,2,Late blight,1.0000,15.7866,1
+2_fieldplant_000704.jpg,2,Late blight,2,Late blight,1.0000,14.7056,1
+2_fieldplant_000705.jpg,2,Late blight,2,Late blight,1.0000,18.1113,1
+2_fieldplant_000706.jpg,2,Late blight,2,Late blight,1.0000,19.3247,1
+2_fieldplant_000707.jpg,2,Late blight,2,Late blight,0.9969,11.0760,1
+2_fieldplant_000708.jpg,2,Late blight,2,Late blight,1.0000,16.4627,1
+2_fieldplant_000711.jpg,2,Late blight,2,Late blight,1.0000,22.6669,1
+2_fieldplant_000712.jpg,2,Late blight,2,Late blight,0.9978,8.7139,1
+2_fieldplant_000716.jpg,2,Late blight,2,Late blight,0.9999,11.1293,1
+2_fieldplant_000723.jpg,2,Late blight,2,Late blight,1.0000,15.2289,1
+2_fieldplant_000729.jpg,2,Late blight,2,Late blight,1.0000,18.1760,1
+2_fieldplant_000730.jpg,2,Late blight,2,Late blight,0.9954,8.0444,1
+2_fieldplant_000731.jpg,2,Late blight,2,Late blight,1.0000,13.1808,1
+2_fieldplant_000732.jpg,2,Late blight,2,Late blight,1.0000,12.4484,1
+2_fieldplant_000735.jpg,2,Late blight,2,Late blight,1.0000,22.3697,1
+2_fieldplant_000736.jpg,2,Late blight,2,Late blight,1.0000,12.7463,1
+2_fieldplant_000740.jpg,2,Late blight,2,Late blight,1.0000,13.8093,1
+2_fieldplant_000741.jpg,2,Late blight,2,Late blight,1.0000,15.0739,1
+2_fieldplant_000745.jpg,2,Late blight,7,Yellow leaf curl virus,1.0000,23.1747,0
+2_fieldplant_000747.jpg,2,Late blight,2,Late blight,1.0000,23.0768,1
+2_fieldplant_000748.jpg,2,Late blight,2,Late blight,0.9999,14.6395,1
+2_fieldplant_000749.jpg,2,Late blight,2,Late blight,0.9705,12.7513,1
+2_fieldplant_000750.jpg,2,Late blight,2,Late blight,1.0000,16.0445,1
+2_fieldplant_000753.jpg,2,Late blight,2,Late blight,0.9952,11.4651,1
+2_fieldplant_000754.jpg,2,Late blight,2,Late blight,0.9995,9.9210,1
+2_fieldplant_000755.jpg,2,Late blight,2,Late blight,0.9982,8.2205,1
+2_fieldplant_000756.jpg,2,Late blight,2,Late blight,0.9999,14.6612,1
+2_fieldplant_000757.jpg,2,Late blight,2,Late blight,1.0000,14.0479,1
+2_fieldplant_000759.jpg,2,Late blight,2,Late blight,1.0000,11.5122,1
+2_fieldplant_000762.jpg,2,Late blight,2,Late blight,1.0000,19.1546,1
+2_fieldplant_000766.jpg,2,Late blight,9,Healthy,0.7415,7.8862,0
+2_fieldplant_000767.jpg,2,Late blight,2,Late blight,1.0000,14.9033,1
+2_fieldplant_000769.jpg,2,Late blight,2,Late blight,1.0000,15.4425,1
+2_fieldplant_000770.jpg,2,Late blight,2,Late blight,1.0000,19.1640,1
+2_fieldplant_000772.jpg,2,Late blight,2,Late blight,0.9502,7.8226,1
+2_fieldplant_000773.jpg,2,Late blight,2,Late blight,0.9127,9.5848,1
+2_fieldplant_000779.jpg,2,Late blight,2,Late blight,1.0000,20.4647,1
+2_fieldplant_000783.jpg,2,Late blight,2,Late blight,0.9999,9.3265,1
+2_fieldplant_000784.jpg,2,Late blight,9,Healthy,0.6324,7.8817,0
+2_fieldplant_000788.jpg,2,Late blight,2,Late blight,0.9999,10.4858,1
+2_fieldplant_000791.jpg,2,Late blight,2,Late blight,1.0000,17.3606,1
+2_fieldplant_000792.jpg,2,Late blight,2,Late blight,0.9999,13.8301,1
+2_fieldplant_000793.jpg,2,Late blight,2,Late blight,1.0000,14.6381,1
+2_fieldplant_000794.jpg,2,Late blight,2,Late blight,0.9992,11.8187,1
+2_fieldplant_000797.jpg,2,Late blight,9,Healthy,0.6748,8.6434,0
+2_fieldplant_000798.jpg,2,Late blight,2,Late blight,1.0000,19.9088,1
+2_fieldplant_000799.jpg,2,Late blight,2,Late blight,1.0000,18.1670,1
+2_fieldplant_000800.jpg,2,Late blight,2,Late blight,1.0000,14.5892,1
+2_fieldplant_000804.jpg,2,Late blight,2,Late blight,0.8687,4.7849,1
+2_fieldplant_000805.jpg,2,Late blight,2,Late blight,1.0000,13.0920,1
+2_fieldplant_000810.jpg,2,Late blight,2,Late blight,1.0000,16.0007,1
+2_fieldplant_000811.jpg,2,Late blight,2,Late blight,1.0000,14.0843,1
+2_fieldplant_000813.jpg,2,Late blight,2,Late blight,1.0000,19.1046,1
+7_fieldplant_000689.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,1.0000,27.4578,1
+7_fieldplant_000691.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,0.9967,10.1788,1
+7_fieldplant_000692.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,1.0000,28.1021,1
+7_fieldplant_000693.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,0.9788,8.3949,1
+7_fieldplant_000694.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,0.9800,9.7697,1
+7_fieldplant_000709.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,1.0000,19.2405,1
+7_fieldplant_000710.jpg,7,Yellow leaf curl virus,2,Late blight,0.7578,7.8119,0
+7_fieldplant_000725.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,1.0000,35.0678,1
+7_fieldplant_000726.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,1.0000,34.1412,1
+7_fieldplant_000727.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,1.0000,16.1898,1
+7_fieldplant_000728.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,1.0000,20.5443,1
+7_fieldplant_000771.jpg,7,Yellow leaf curl virus,2,Late blight,0.6192,5.6613,0
+7_fieldplant_000774.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,0.9967,10.5300,1
+7_fieldplant_000775.jpg,7,Yellow leaf curl virus,9,Healthy,0.8923,5.0781,0
+7_fieldplant_000776.jpg,7,Yellow leaf curl virus,2,Late blight,0.7746,5.6318,0
+7_fieldplant_000777.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,0.9997,13.9159,1
+7_fieldplant_000778.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,1.0000,23.1549,1
+7_fieldplant_000780.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,1.0000,14.6759,1
+7_fieldplant_000781.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,0.3941,5.7235,1
+7_fieldplant_000782.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,0.9387,8.3072,1
+7_fieldplant_000789.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,0.9979,10.5396,1
+7_fieldplant_000790.jpg,7,Yellow leaf curl virus,7,Yellow leaf curl virus,1.0000,17.1770,1
+8_fieldplant_000702.jpg,8,Mosaic virus,8,Mosaic virus,0.9747,7.7842,1
+8_fieldplant_000703.jpg,8,Mosaic virus,8,Mosaic virus,0.9640,9.0273,1
+8_fieldplant_000746.jpg,8,Mosaic virus,7,Yellow leaf curl virus,0.9356,7.5282,0
+9_fieldplant_000696.jpg,9,Healthy,9,Healthy,1.0000,27.1021,1
+9_fieldplant_000699.jpg,9,Healthy,9,Healthy,0.9997,13.0005,1
+9_fieldplant_000713.jpg,9,Healthy,2,Late blight,0.7989,6.2450,0
+9_fieldplant_000714.jpg,9,Healthy,2,Late blight,0.5957,7.7300,0
+9_fieldplant_000715.jpg,9,Healthy,9,Healthy,0.9694,10.2012,1
+9_fieldplant_000717.jpg,9,Healthy,9,Healthy,0.9997,13.1897,1
+9_fieldplant_000718.jpg,9,Healthy,9,Healthy,0.9999,13.7558,1
+9_fieldplant_000719.jpg,9,Healthy,9,Healthy,1.0000,15.6049,1
+9_fieldplant_000720.jpg,9,Healthy,9,Healthy,0.9994,11.4253,1
+9_fieldplant_000721.jpg,9,Healthy,9,Healthy,0.9999,12.8747,1
+9_fieldplant_000722.jpg,9,Healthy,9,Healthy,0.9998,13.2676,1
+9_fieldplant_000724.jpg,9,Healthy,9,Healthy,0.9999,14.8807,1
+9_fieldplant_000733.jpg,9,Healthy,9,Healthy,0.9518,9.4369,1
+9_fieldplant_000734.jpg,9,Healthy,9,Healthy,0.5032,8.6319,1
+9_fieldplant_000737.jpg,9,Healthy,2,Late blight,0.6782,8.1403,0
+9_fieldplant_000738.jpg,9,Healthy,9,Healthy,0.9999,10.7140,1
+9_fieldplant_000739.jpg,9,Healthy,9,Healthy,0.9913,9.1307,1
+9_fieldplant_000742.jpg,9,Healthy,9,Healthy,0.9977,8.5875,1
+9_fieldplant_000743.jpg,9,Healthy,9,Healthy,1.0000,15.6079,1
+9_fieldplant_000744.jpg,9,Healthy,9,Healthy,1.0000,21.4514,1
+9_fieldplant_000751.jpg,9,Healthy,9,Healthy,0.9999,11.7712,1
+9_fieldplant_000752.jpg,9,Healthy,9,Healthy,0.9975,8.8929,1
+9_fieldplant_000758.jpg,9,Healthy,9,Healthy,0.9999,13.5754,1
+9_fieldplant_000760.jpg,9,Healthy,9,Healthy,0.9805,10.1994,1
+9_fieldplant_000761.jpg,9,Healthy,9,Healthy,1.0000,15.3096,1
+9_fieldplant_000763.jpg,9,Healthy,9,Healthy,0.9994,12.8780,1
+9_fieldplant_000764.jpg,9,Healthy,9,Healthy,1.0000,22.4334,1
+9_fieldplant_000765.jpg,9,Healthy,9,Healthy,0.9999,14.3025,1
+9_fieldplant_000768.jpg,9,Healthy,9,Healthy,0.9810,8.8978,1
+9_fieldplant_000785.jpg,9,Healthy,9,Healthy,0.9999,13.0362,1
+9_fieldplant_000786.jpg,9,Healthy,9,Healthy,1.0000,18.7060,1
+9_fieldplant_000787.jpg,9,Healthy,9,Healthy,0.9999,11.0392,1
+9_fieldplant_000795.jpg,9,Healthy,9,Healthy,0.9989,10.6344,1
+9_fieldplant_000796.jpg,9,Healthy,9,Healthy,0.9995,15.1749,1
+9_fieldplant_000801.jpg,9,Healthy,9,Healthy,0.9917,12.4621,1
+9_fieldplant_000802.jpg,9,Healthy,9,Healthy,1.0000,15.3158,1
+9_fieldplant_000803.jpg,9,Healthy,2,Late blight,0.9381,8.7028,0
+9_fieldplant_000806.jpg,9,Healthy,9,Healthy,0.9998,11.2676,1
+9_fieldplant_000807.jpg,9,Healthy,9,Healthy,0.9999,11.7354,1
+9_fieldplant_000808.jpg,9,Healthy,9,Healthy,1.0000,14.3539,1
+9_fieldplant_000809.jpg,9,Healthy,9,Healthy,0.6407,7.7330,1
+9_fieldplant_000812.jpg,9,Healthy,2,Late blight,0.9958,7.9748,0
+9_fieldplant_000814.jpg,9,Healthy,9,Healthy,1.0000,18.1443,1
+9_fieldplant_000815.jpg,9,Healthy,9,Healthy,1.0000,23.2960,1
+9_fieldplant_000816.jpg,9,Healthy,9,Healthy,1.0000,21.0519,1

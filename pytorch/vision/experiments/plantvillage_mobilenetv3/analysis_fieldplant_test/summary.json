@@ -1,0 +1,72 @@
+{
+  "model_dir": "experiments/plantvillage_mobilenetv3",
+  "dataset": "fieldplant",
+  "split": "test",
+  "count": 133,
+  "accuracy": 0.10526315789473684,
+  "num_errors": 119,
+  "top_confusions": [
+    {
+      "true": "Late blight",
+      "pred": "Early blight",
+      "count": 37
+    },
+    {
+      "true": "Healthy",
+      "pred": "Early blight",
+      "count": 19
+    },
+    {
+      "true": "Yellow leaf curl virus",
+      "pred": "Bacterial spot",
+      "count": 12
+    },
+    {
+      "true": "Healthy",
+      "pred": "Late blight",
+      "count": 12
+    },
+    {
+      "true": "Late blight",
+      "pred": "Bacterial spot",
+      "count": 10
+    },
+    {
+      "true": "Healthy",
+      "pred": "Yellow leaf curl virus",
+      "count": 9
+    },
+    {
+      "true": "Yellow leaf curl virus",
+      "pred": "Late blight",
+      "count": 5
+    },
+    {
+      "true": "Yellow leaf curl virus",
+      "pred": "Early blight",
+      "count": 5
+    },
+    {
+      "true": "Healthy",
+      "pred": "Bacterial spot",
+      "count": 5
+    },
+    {
+      "true": "Mosaic virus",
+      "pred": "Early blight",
+      "count": 3
+    }
+  ],
+  "errors_per_true_class": {
+    "Late blight": 49,
+    "Yellow leaf curl virus": 22,
+    "Mosaic virus": 3,
+    "Healthy": 45
+  },
+  "mean_confidence_correct": 0.8072949051856995,
+  "mean_confidence_wrong": 0.8406720161437988,
+  "wrong_with_confidence_over_90": 65,
+  "ood_energy_threshold": 4.871909141540527,
+  "errors_rejected_by_ood": 8,
+  "correct_rejected_by_ood": 3
+}
