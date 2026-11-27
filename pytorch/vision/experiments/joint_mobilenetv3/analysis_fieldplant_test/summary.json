@@ -1,0 +1,52 @@
+{
+  "model_dir": "experiments/joint_mobilenetv3",
+  "dataset": "fieldplant",
+  "split": "test",
+  "count": 133,
+  "accuracy": 0.8947368421052632,
+  "num_errors": 14,
+  "top_confusions": [
+    {
+      "true": "Healthy",
+      "pred": "Late blight",
+      "count": 5
+    },
+    {
+      "true": "Late blight",
+      "pred": "Healthy",
+      "count": 3
+    },
+    {
+      "true": "Yellow leaf curl virus",
+      "pred": "Late blight",
+      "count": 3
+    },
+    {
+      "true": "Late blight",
+      "pred": "Yellow leaf curl virus",
+      "count": 1
+    },
+    {
+      "true": "Yellow leaf curl virus",
+      "pred": "Healthy",
+      "count": 1
+    },
+    {
+      "true": "Mosaic virus",
+      "pred": "Yellow leaf curl virus",
+      "count": 1
+    }
+  ],
+  "errors_per_true_class": {
+    "Late blight": 4,
+    "Yellow leaf curl virus": 4,
+    "Mosaic virus": 1,
+    "Healthy": 5
+  },
+  "mean_confidence_correct": 0.9823432564735413,
+  "mean_confidence_wrong": 0.7881961464881897,
+  "wrong_with_confidence_over_90": 4,
+  "ood_energy_threshold": 5.9975905418396,
+  "errors_rejected_by_ood": 3,
+  "correct_rejected_by_ood": 2
+}

@@ -144,3 +144,29 @@ python evaluate.py --data_dir data/tomato_fieldplant --model_dir experiments/fie
 FieldPlant only has 4 of the 10 classes, so the other 6 print F1=0 with no
 images; macro-F1 averages only over classes present in the split.
 
+## OOD results, demo and error analysis
+
+Run these once the three experiments have `best.pth.tar`. All three are read-only on
+data and checkpoints and only add result files to each experiment folder.
+
+```
+python ood_eval.py          # -> experiments/*/ood_metrics_{plantvillage,fieldplant}.json
+python analyze_errors.py    # -> experiments/*/analysis_{dataset}_test/
+```
+
+`ood_eval.py` also fixes the rejection threshold on the validation tomato images
+(keeps 95% of them). `analyze_errors.py` writes `predictions.csv`, `summary.json`
+(most common confusions, confidence of right vs wrong predictions, how many errors
+the OOD threshold catches), and Grad-CAM grids of the most confident mistakes and of
+one correct example per class (`gradcam.py`, after Selvaraju et al., 2017).
+
+Demo (uses the joint model and the FieldPlant energy threshold by default):
+
+```
+python predict.py --image leaf.jpg
+python predict.py --image photo1.jpg photo2.jpg photo3.jpg   # several photos of one plant
+python predict.py --image leaf.jpg --gradcam gradcam.png      # also save a Grad-CAM heatmap
+```
+
+A photo whose energy score is below the threshold is rejected as "not a tomato leaf".
+With several photos, the probabilities of the accepted photos are averaged.

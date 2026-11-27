@@ -1,0 +1,53 @@
+{
+  "model_dir": "experiments/joint_mobilenetv3",
+  "dataset": "plantvillage",
+  "split": "test",
+  "count": 2723,
+  "accuracy": 0.9977965479250827,
+  "num_errors": 6,
+  "top_confusions": [
+    {
+      "true": "Late blight",
+      "pred": "Healthy",
+      "count": 2
+    },
+    {
+      "true": "Bacterial spot",
+      "pred": "Septoria leaf spot",
+      "count": 1
+    },
+    {
+      "true": "Bacterial spot",
+      "pred": "Late blight",
+      "count": 1
+    },
+    {
+      "true": "Early blight",
+      "pred": "Bacterial spot",
+      "count": 1
+    },
+    {
+      "true": "Target spot",
+      "pred": "Spider mites",
+      "count": 1
+    }
+  ],
+  "errors_per_true_class": {
+    "Bacterial spot": 2,
+    "Early blight": 1,
+    "Late blight": 2,
+    "Leaf mold": 0,
+    "Septoria leaf spot": 0,
+    "Spider mites": 0,
+    "Target spot": 1,
+    "Yellow leaf curl virus": 0,
+    "Mosaic virus": 0,
+    "Healthy": 0
+  },
+  "mean_confidence_correct": 0.9988892078399658,
+  "mean_confidence_wrong": 0.8516222834587097,
+  "wrong_with_confidence_over_90": 4,
+  "ood_energy_threshold": 12.527762413024902,
+  "errors_rejected_by_ood": 4,
+  "correct_rejected_by_ood": 143
+}

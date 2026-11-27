@@ -1,0 +1,66 @@
+{
+  "id_test_count": 2723,
+  "ood_count": 2800,
+  "ood_per_crop_count": {
+    "apple": 400,
+    "blueberry": 100,
+    "cherry": 200,
+    "corn": 400,
+    "grape": 400,
+    "orange": 100,
+    "peach": 200,
+    "pepper,": 200,
+    "potato": 300,
+    "raspberry": 100,
+    "soybean": 100,
+    "squash": 100,
+    "strawberry": 200
+  },
+  "msp": {
+    "auroc": 0.9703944572687687,
+    "fpr_at_95tpr": 0.11928571428571429,
+    "threshold_from_val": 0.999910295009613,
+    "test_tomato_kept": 0.9504223283143591,
+    "ood_rejected": 0.8789285714285714,
+    "auroc_per_crop": {
+      "apple": 0.9749472089607051,
+      "blueberry": 0.9879764965112009,
+      "cherry": 0.9814671318398824,
+      "corn": 0.9307519280205655,
+      "grape": 0.9876804076386339,
+      "orange": 0.9662247521116416,
+      "peach": 0.9858786265148733,
+      "pepper,": 0.9765396621373486,
+      "potato": 0.9376441424899008,
+      "raspberry": 0.9952038193169298,
+      "soybean": 0.9938266617701065,
+      "squash": 0.9850165258905619,
+      "strawberry": 0.9842875504957768
+    }
+  },
+  "energy": {
+    "auroc": 0.9769306437227847,
+    "fpr_at_95tpr": 0.11142857142857143,
+    "threshold_from_val": 12.527762413024902,
+    "test_tomato_kept": 0.9460154241645244,
+    "ood_rejected": 0.8914285714285715,
+    "auroc_per_crop": {
+      "apple": 0.9814919206757253,
+      "blueberry": 0.9905949320602276,
+      "cherry": 0.9839221446933529,
+      "corn": 0.9411412045538009,
+      "grape": 0.9916838046272494,
+      "orange": 0.9564671318398825,
+      "peach": 0.9894381197208961,
+      "pepper,": 0.9800569225119353,
+      "potato": 0.9609646223527971,
+      "raspberry": 0.9977267719427102,
+      "soybean": 0.9971832537642307,
+      "squash": 0.9886265148733016,
+      "strawberry": 0.9882317297098788
+    }
+  },
+  "model_dir": "experiments/joint_mobilenetv3",
+  "dataset": "plantvillage",
+  "keep_rate": 0.95
+}
