@@ -1,0 +1,15 @@
+{
+  "model_dir": "experiments/joint_mobilenetv3",
+  "dataset": "fieldplant",
+  "n_bins": 15,
+  "val_count": 115,
+  "test_count": 133,
+  "temperature_fit_on_val": 2.498699188232422,
+  "test_accuracy": 0.8947368264198303,
+  "test_ece_before": 0.0837523775889461,
+  "test_ece_after": 0.06407915940858368,
+  "test_nll_before": 0.4202434718608856,
+  "test_nll_after": 0.2869870066642761,
+  "test_mean_confidence_before": 0.9619067311286926,
+  "test_mean_confidence_after": 0.8902995586395264
+}
