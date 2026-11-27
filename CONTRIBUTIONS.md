@@ -30,16 +30,19 @@ Each member keeps their own rows up to date. Entries must match the Git history.
 
 ## Milestone 3: Final submission (Dec 4)
 
-| Member | Planned ownership |
+| Member | Done so far / planned ownership |
 |---|---|
 | Sufiya Arab | To be assigned. |
-| Chimamaka Okechukwu | Lab-to-field test on FieldPlant, evaluation metrics and plots. |
+| Chimamaka Okechukwu | Ran the app backend (`cropdisease_detector`) locally with the Hugging Face model v0.1 and tested login and `/scans` with five tomato leaf photos, then wrote up the results and their limits. Ran `calibration.py` (ECE, temperature scaling, reliability diagrams) on `experiments/plantvillage_mobilenetv3` for the PlantVillage and FieldPlant test sets and committed the results (`calibration_*.json`, `reliability_*.png`; pull request open). Drafted the calibration paragraph, table and figure for the report. **Planned:** Run the calibration for the FieldPlant fine-tune and joint models once their checkpoints are available, and test the demo UI and report any issues. |
 | Julian Olano Medina | To be assigned. |
 
 ## Generative AI disclosure
 
 Chimamaka Okechukwu used Claude (Anthropic) for guidance on Git/GitHub workflow, for explaining the project
-guidelines and results, and for drafting `plot_learning_curve.py`, which she reviewed and ran herself.
+guidelines and results, for setting up and testing the backend, and for drafting `plot_learning_curve.py` and
+`val_metrics_table.py`, which she reviewed and ran herself. She also received feedback and edits from Claude on her
+own drafts of report paragraphs (the backend testing note and the calibration paragraph). `calibration.py` was drafted
+with Claude (Anthropic) and given to her by Sufiya; she reviewed it, ran it, and wrote the analysis.
 
 Sufiya Arab used Claude (Anthropic) to draft the data pipeline (`download_data.py`, `build_tomato_dataset.py`) and the
 training changes (pretrained backbones, macro-F1, `--init_from`). She reviewed the code, ran the dataset builds and
