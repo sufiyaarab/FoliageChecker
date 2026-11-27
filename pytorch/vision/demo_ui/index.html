@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoliageChecker</title>
+<!-- Fonts load if online; the page falls back to system fonts offline. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf9f4; --card: #ffffff; --soft: #f5f3ee; --line: #e4e2dd;
+    --green: #083720; --green2: #234e35; --sage: #546347; --sage-bg: #d7e8c5;
+    --text: #1b1c19; --muted: #414942;
+    --warn-bg: #fff1ea; --warn-line: #ffb598; --warn: #581c00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: Inter, system-ui, sans-serif; font-size: 15px; min-height: 100vh; }
+  h1, h2, h3 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; margin: 0; color: var(--green); }
+  .vine { position: fixed; top: -10px; width: 200px; pointer-events: none; opacity: .9; z-index: 0; }
+  .vine.left { left: -20px; } .vine.right { right: -20px; transform: scaleX(-1); }
+  header, main { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; gap: 12px; padding-top: 48px; padding-bottom: 20px;
+           border-bottom: 1px solid var(--line); }
+  .logo { width: 42px; height: 42px; border-radius: 12px; background: var(--green);
+          display: grid; place-items: center; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+  main { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; padding-top: 32px; padding-bottom: 48px; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--sage-bg); border-radius: 18px; padding: 24px;
+          box-shadow: 0 1px 3px rgba(25,45,30,.06); display: flex; flex-direction: column; gap: 16px; }
+  .drop { border: 2px dashed #c1c9c0; border-radius: 14px; background: var(--soft); padding: 28px;
+          text-align: center; cursor: pointer; }
+  .drop.over { background: var(--sage-bg); }
+  .drop b { color: var(--green); display: block; margin-bottom: 4px; }
+  .drop span { color: var(--muted); font-size: 12px; }
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .slot { aspect-ratio: 1; border-radius: 12px; border: 2px dashed #c1c9c0; background: var(--soft);
+          overflow: hidden; position: relative; display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+  .slot img { width: 100%; height: 100%; object-fit: cover; }
+  .slot button { position: absolute; top: 4px; right: 4px; border: 0; border-radius: 50%; width: 22px; height: 22px;
+                 background: rgba(255,255,255,.9); cursor: pointer; }
+  .slot:has(img) { border: 2px solid #a2d1b0; }
+  .slot.bad { border: 2px solid var(--warn-line); }
+  .label { font-size: 12px; color: var(--muted); }
+  .btn { border: 0; border-radius: 12px; background: var(--green); color: #fff; padding: 14px;
+         font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; }
+  .btn:hover { background: var(--green2); } .btn:disabled { opacity: .5; cursor: default; }
+  .empty { color: var(--muted); text-align: center; padding: 48px 12px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .top .kicker { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); font-weight: 600; }
+  .top h3 { font-size: 34px; }
+  .pct { font: 600 34px "Plus Jakarta Sans", system-ui, sans-serif; color: var(--green); }
+  .bar { height: 10px; background: var(--soft); border-radius: 99px; overflow: hidden; }
+  .bar div { height: 100%; background: var(--green); border-radius: 99px; transition: width .6s; }
+  .others { background: var(--soft); border-radius: 12px; padding: 14px; display: grid;
+            grid-template-columns: 1fr 1fr; gap: 14px; }
+  .others .row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
+  .others .bar { height: 6px; background: var(--line); } .others .bar div { background: var(--sage); }
+  .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pics img { width: 100%; border-radius: 12px; display: block; }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 12px; padding: 16px; }
+  .warn h4 { margin: 0 0 4px; color: var(--warn); }
+  .warn p { margin: 0; color: var(--muted); font-size: 14px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<img class="vine left" src="/vine.png" alt="">
+<img class="vine right" src="/vine.png" alt="">
+
+<header>
+  <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M17 8C8 10 5.9 16.2 3.8 21.3l1.9.7.9-2.3c.5.2 1 .3 1.4.3C19 20 22 3 22 3c-1 2-8 2.3-13 3.3S2 11.5 2 13.5s1.8 3.8 1.8 3.8C7 8 17 8 17 8z"/></svg></div>
+  <div><h1 style="font-size:20px">FoliageChecker</h1><p>Tomato leaf disease check</p></div>
+</header>
+
+<main>
+  <!-- Left: upload -->
+  <section class="card">
+    <h2 style="font-size:18px">Leaf photos</h2>
+    <label class="drop" id="drop">
+      <b>Drop leaf photos here</b>
+      <span>or click to browse. Up to 3 photos of the same plant.</span>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+    </label>
+    <div class="slots" id="slots"></div>
+    <button class="btn" id="check" disabled>Check leaf</button>
+    <span class="label" id="status"></span>
+  </section>
+
+  <!-- Right: results -->
+  <section class="card">
+    <div class="empty" id="empty">Add a photo and press <b>Check leaf</b>.</div>
+
+    <div id="result" class="hidden" style="display:flex;flex-direction:column;gap:16px">
+      <div class="top">
+        <div><div class="kicker">Diagnosis</div><h3 id="name"></h3></div>
+        <div class="pct" id="pct"></div>
+      </div>
+      <div class="bar"><div id="mainbar" style="width:0"></div></div>
+      <div class="others" id="others"></div>
+      <div class="label" id="used"></div>
+      <div class="pics">
+        <div><img id="photo" alt="photo"><div class="label">Photo</div></div>
+        <div><img id="cam" alt="Grad-CAM"><div class="label">Grad-CAM: where the model looked</div></div>
+      </div>
+    </div>
+
+    <div class="warn hidden" id="reject">
+      <h4>This doesn't look like a tomato leaf</h4>
+      <p>The model only knows tomato leaves, so it won't guess. Try a clearer photo of a single tomato leaf.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const photos = [];               // data URLs, max 3
+const $ = id => document.getElementById(id);
+
+function addFiles(files) {
+  for (const f of files) {
+    if (photos.length >= 3 || !f.type.startsWith('image/')) continue;
+    const reader = new FileReader();
+    reader.onload = () => { photos.push(reader.result); draw(); };
+    reader.readAsDataURL(f);
+  }
+}
+
+function draw(rejected = []) {
+  $('slots').innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'slot' + (rejected[i] ? ' bad' : '');
+    if (photos[i]) {
+      slot.innerHTML = `<img src="${photos[i]}"><button title="remove">×</button>`;
+      slot.querySelector('button').onclick = () => { photos.splice(i, 1); draw(); };
+    } else slot.textContent = '+ photo';
+    $('slots').appendChild(slot);
+  }
+  $('check').disabled = photos.length === 0;
+  $('status').textContent = photos.length ? `${photos.length} photo(s) ready` : '';
+}
+
+$('file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+$('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over'); };
+$('drop').ondragleave = () => $('drop').classList.remove('over');
+$('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); addFiles(e.dataTransfer.files); };
+
+$('check').onclick = async () => {
+  $('check').disabled = true; $('status').textContent = 'Checking...';
+  try {
+    const res = await fetch('/predict', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                          body: JSON.stringify({ photos }) });
+    const r = await res.json();
+    if (r.error) throw new Error(r.error);
+    show(r);
+  } catch (err) {
+    $('status').textContent = 'Error: ' + err.message;
+  }
+  $('check').disabled = false;
+};
+
+function show(r) {
+  $('empty').classList.add('hidden');
+  draw(r.photos.map(p => !p.accepted));
+  $('status').textContent = `${r.num_accepted} of ${r.num_photos} photo(s) accepted`;
+  $('reject').classList.toggle('hidden', !r.rejected);
+  $('result').classList.toggle('hidden', r.rejected);
+  if (r.rejected) return;
+  const pct = p => (p * 100).toFixed(1) + '%';
+  $('name').textContent = r.prediction.name;
+  $('pct').textContent = pct(r.prediction.probability);
+  $('mainbar').style.width = pct(r.prediction.probability);
+  $('others').innerHTML = r.top.slice(1).map(t =>
+    `<div><div class="row"><span>${t.name}</span><span>${pct(t.probability)}</span></div>
+     <div class="bar"><div style="width:${pct(t.probability)}"></div></div></div>`).join('');
+  $('used').textContent = r.num_photos > 1
+    ? `Average of ${r.num_accepted} accepted photo(s). Heatmap shows the first one.` : '';
+  $('photo').src = r.photo_url;
+  $('cam').src = r.gradcam_url;
+}
+
+draw();
+</script>
+</body>
+</html>
