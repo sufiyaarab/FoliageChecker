@@ -1,0 +1,15 @@
+{
+  "model_dir": "experiments/plantvillage_mobilenetv3",
+  "dataset": "plantvillage",
+  "n_bins": 15,
+  "val_count": 2723,
+  "test_count": 2723,
+  "temperature_fit_on_val": 1.039117455482483,
+  "test_accuracy": 0.9897172451019287,
+  "test_ece_before": 0.003752514145368169,
+  "test_ece_after": 0.004182834683031971,
+  "test_nll_before": 0.050461545586586,
+  "test_nll_after": 0.04951836168766022,
+  "test_mean_confidence_before": 0.9920763373374939,
+  "test_mean_confidence_after": 0.9915605783462524
+}
