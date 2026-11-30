@@ -8,9 +8,14 @@ Each member keeps their own rows up to date. Entries must match the Git history.
 
 | Member | Commit author names in `git log` |
 |---|---|
-| Sufiya Arab | `Sufiya`, `sufiya` (also merges PRs #1 to #6). Early data-pipeline and training commits were generated with Claude (see the AI disclosure below). |
-| Chimamaka Okechukwu | `Amaka-Okechukwu` |
+| Sufiya Arab | `Sufiya`, `sufiya` (also merged PRs #1 to #7). Early data-pipeline and training commits were generated with Claude and appear as `friend` / `Claude` (see the AI disclosure below). |
+| Chimamaka Okechukwu | `Amaka-Okechukwu` (also merged PRs #8 to #10) |
 | Julian Olano Medina | `Cognizaunce`, `Dell` (same GitHub account, two machines) |
+
+Merging a pull request does not change who wrote the commits in it. Julian's 19 commits (fine-tune, joint training,
+`ood_eval.py`, `plot_results.py`, figures and results) were developed in his own repository and merged through PR #6;
+they keep his author names in `git log` on `main`. Only the merge commits are authored by the person who merged.
+To check: `git log --no-merges --author=Cognizaunce --author=Dell --oneline`.
 
 ## Milestone 1: Proposal (Nov 2)
 
@@ -32,9 +37,9 @@ Each member keeps their own rows up to date. Entries must match the Git history.
 
 | Member | Done so far / planned ownership |
 |---|---|
-| Sufiya Arab | To be assigned. |
-| Chimamaka Okechukwu | Ran the app backend (`cropdisease_detector`) locally with the Hugging Face model v0.1 and tested login and `/scans` with five tomato leaf photos, then wrote up the results and their limits. Ran `calibration.py` (ECE, temperature scaling, reliability diagrams) for the PlantVillage baseline, FieldPlant fine-tune and joint models on the PlantVillage and FieldPlant test sets, and committed the results (`experiments/*/calibration_*.json`, `reliability_*.png`; merged). Tested the demo UI (`app.py`, `demo_ui`) with FieldPlant test leaves and non-tomato leaves, recorded the results, and committed it. Drafted the report's calibration paragraph, tables and figure, and the demo-findings paragraph. **Planned:** limitations and responsible-use section, and slides on calibration and the demo. |
-| Julian Olano Medina | To be assigned. |
+| Sufiya Arab | Demo prediction (`predict.py` rewrite: class names, top-3, energy OOD rejection with the validation threshold, multi-photo averaging, `--gradcam`). Grad-CAM (`gradcam.py`) and error analysis (`analyze_errors.py`). Ran `ood_eval.py` and `analyze_errors.py` for all three models on both test sets and committed the results (`experiments/*/ood_metrics_*.json`, `experiments/*/analysis_*`). Moved the checkpoints to the GitHub Release `weights-v1`, removed them and `conflict.txt` from Git, and wrote the project `README.md`. Prepared the data package for the calibration runs. Merged PR #7. Presentation: built and presents half of the slides (with Julian). Report sections: **[fill in]**. |
+| Chimamaka Okechukwu | Ran the app backend (`cropdisease_detector`) locally with the Hugging Face model v0.1 and tested login and `/scans` with five tomato leaf photos, then wrote up the results and their limits. Ran `calibration.py` (ECE, temperature scaling, reliability diagrams) for the PlantVillage baseline, FieldPlant fine-tune and joint models on the PlantVillage and FieldPlant test sets, and committed the results (`experiments/*/calibration_*.json`, `reliability_*.png`; merged). Tested the demo UI (`app.py`, `demo_ui`) with FieldPlant test leaves and non-tomato leaves, recorded the results, and committed it. Drafted the report's calibration paragraph, tables and figure, and the demo-findings paragraph. Updated `val_metrics_table.py` to average macro metrics over the classes present in a split. Merged PRs #8 to #10. Presentation: added the calibration and demo slides, and filled in the model parameter and variable counts. **Planned:** limitations and responsible-use section. |
+| Julian Olano Medina | His Milestone 2 work is the core of the final results: the joint model (`build_joint_dataset.py`, `experiments/joint_mobilenetv3`) is the final model used in the demo, and his `ood_eval.py` produces every OOD number in the report. Presentation: built and presents half of the slides (with Sufiya). Report sections: **[fill in]**. |
 
 ## Generative AI disclosure
 
@@ -48,6 +53,9 @@ with Claude (Anthropic); she reviewed them, ran them, and wrote the analysis.
 Sufiya Arab used Claude (Anthropic) to draft the data pipeline (`download_data.py`, `build_tomato_dataset.py`) and the
 training changes (pretrained backbones, macro-F1, `--init_from`). She reviewed the code, ran the dataset builds and
 the baseline training on her own machine, and committed the results. Commits authored `friend` / `Claude` come from this.
+For Milestone 3 she also used Claude to draft `predict.py`, `gradcam.py`, `analyze_errors.py`, `calibration.py` (given to
+Chimamaka, see above), the demo UI and the project `README.md`. She reviewed them, ran the OOD and error-analysis
+evaluations on her own machine, and committed the results.
 
 Julian Olano Medina used Claude (Anthropic) to draft his code (FieldPlant fine-tune and joint training runs,
 `build_joint_dataset.py`, `ood_eval.py`, `plot_results.py`). He reviewed it, ran every experiment on his own machine,

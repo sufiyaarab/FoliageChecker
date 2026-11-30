@@ -53,6 +53,14 @@ def load_threshold(model_dir, ood_dataset, score='energy'):
     return float(json.loads(path.read_text(encoding='utf-8'))[score]['threshold_from_val'])
 
 
+def load_temperature(model_dir, dataset):
+    """Temperature fit on val by calibration.py; 1.0 (no scaling) if the file is missing."""
+    path = Path(model_dir) / f'calibration_{dataset}.json'
+    if not path.exists():
+        return 1.0
+    return float(json.loads(path.read_text(encoding='utf-8'))['temperature_fit_on_val'])
+
+
 def ood_score(logits, score='energy'):
     if score == 'energy':
         return torch.logsumexp(logits, dim=-1)
@@ -60,13 +68,15 @@ def ood_score(logits, score='energy'):
 
 
 def predict_images(model, params, images, threshold=None, score='energy', top_k=3,
-                   device='cpu'):
+                   device='cpu', temperature=1.0):
     """images: list of PIL images of one plant. Returns a dict (used by the CLI and a frontend)."""
     transform = make_transform(params, training=False)
     batch = torch.stack([transform(im.convert('RGB')) for im in images]).to(device)
     with torch.no_grad():
         logits = model(batch).float().cpu()
-    probs = logits.softmax(dim=-1)
+    # Temperature only rescales the shown confidences (calibration). The OOD score stays on
+    # the raw logits because its threshold was fit on raw logits; the top class is unchanged.
+    probs = (logits / temperature).softmax(dim=-1)
     scores = ood_score(logits, score)
     accepted = [threshold is None or float(s) >= threshold for s in scores]
 
@@ -78,7 +88,7 @@ def predict_images(model, params, images, threshold=None, score='energy', top_k=
             'top': [{'class_id': int(c), 'name': CLASS_NAMES[int(c)], 'probability': float(p)}
                     for p, c in zip(top.values, top.indices)]})
 
-    result = {'num_photos': len(images), 'num_accepted': sum(accepted),
+    result = {'num_photos': len(images), 'num_accepted': sum(accepted), 'temperature': temperature,
               'ood_score_type': score, 'threshold': threshold, 'photos': per_photo}
     if not any(accepted):
         result.update(rejected=True, message="This doesn't look like a tomato leaf the model knows.")
@@ -126,6 +136,8 @@ def main():
     parser.add_argument('--threshold', type=float, default=None, help='override the OOD threshold')
     parser.add_argument('--no_ood', action='store_true', help='skip the OOD check')
     parser.add_argument('--top_k', type=int, default=3)
+    parser.add_argument('--no_calibration', action='store_true',
+                        help='show raw softmax confidences instead of temperature-scaled ones')
     parser.add_argument('--gradcam', default=None, help='save a Grad-CAM figure of the first accepted photo')
     parser.add_argument('--json', action='store_true', help='print JSON only')
     parser.add_argument('--device', default='auto')
@@ -145,7 +157,9 @@ def main():
     for path in args.image:
         with Image.open(path) as im:
             images.append(im.convert('RGB'))
-    result = predict_images(model, params, images, threshold, args.ood_score, args.top_k, device)
+    temperature = 1.0 if args.no_calibration else load_temperature(args.model_dir, args.ood_dataset)
+    result = predict_images(model, params, images, threshold, args.ood_score, args.top_k, device,
+                            temperature)
     result['images'] = args.image
 
     if args.gradcam and not result['rejected']:
@@ -167,7 +181,8 @@ def main():
     if result['rejected']:
         print('Result: ' + result['message'])
     else:
-        print(f'Diagnosis from {result["num_accepted"]} of {result["num_photos"]} photo(s):')
+        print(f'Diagnosis from {result["num_accepted"]} of {result["num_photos"]} photo(s) '
+              f'(confidence calibrated, T={temperature:.2f}):')
         for i, t in enumerate(result['top'], 1):
             print(f'  {i}. {t["name"]:24s} {t["probability"]:6.1%}')
     if result.get('gradcam'):
