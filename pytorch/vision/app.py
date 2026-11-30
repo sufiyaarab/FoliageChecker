@@ -21,7 +21,7 @@ from PIL import Image
 import utils
 from gradcam import GradCAM, overlay
 from model.data_loader import make_transform
-from predict import load_model, load_threshold, predict_images
+from predict import load_model, load_temperature, load_threshold, predict_images
 
 UI_DIR = Path(__file__).parent / 'demo_ui'
 STATIC = {'/': ('index.html', 'text/html; charset=utf-8'),
@@ -40,13 +40,15 @@ class Demo:
         self.device = str(utils.get_device(args.device))
         self.model, self.params = load_model(args.model_dir, 'best', self.device)
         self.threshold = None if args.no_ood else load_threshold(args.model_dir, args.ood_dataset)
-        print(f'Model {args.model_dir}, OOD threshold {self.threshold} ({args.ood_dataset})')
+        self.temperature = 1.0 if args.no_calibration else load_temperature(args.model_dir, args.ood_dataset)
+        print(f'Model {args.model_dir}, OOD threshold {self.threshold}, '
+              f'temperature {self.temperature:.2f} ({args.ood_dataset})')
 
     def run(self, photos):
         images = [Image.open(io.BytesIO(base64.b64decode(p.split(',', 1)[-1]))).convert('RGB')
                   for p in photos[:3]]
         result = predict_images(self.model, self.params, images, self.threshold,
-                                device=self.device)
+                                device=self.device, temperature=self.temperature)
         if not result['rejected']:
             first = next(i for i, p in enumerate(result['photos']) if p['accepted'])
             size = self.params.image_size
@@ -98,6 +100,7 @@ def main():
     parser.add_argument('--model_dir', default='experiments/joint_mobilenetv3')
     parser.add_argument('--ood_dataset', default='fieldplant', choices=['fieldplant', 'plantvillage'])
     parser.add_argument('--no_ood', action='store_true')
+    parser.add_argument('--no_calibration', action='store_true', help='show raw confidences')
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--device', default='auto')
     args = parser.parse_args()

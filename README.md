@@ -55,7 +55,7 @@ Everything runs on CPU (slow for training, fine for evaluation and the demo). A 
 ## 2. Trained weights (needed for the demo and evaluation, no retraining)
 
 The checkpoints are too large for Git, so they are attached to the GitHub Release
-[`weights-v1`](https://github.com/ARTE4110U-Fall2026/project-group-01/releases/tag/weights-v1).
+[`weight-v1`](https://github.com/ARTE4110U-Fall2026/project-group-01/releases/tag/weight-v1).
 Download each file and save it as `best.pth.tar` in its experiment folder:
 
 | Release file | Save as |
