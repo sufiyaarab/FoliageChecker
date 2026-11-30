@@ -100,6 +100,7 @@
       <div class="bar"><div id="mainbar" style="width:0"></div></div>
       <div class="others" id="others"></div>
       <div class="label" id="used"></div>
+      <div class="label" id="calib"></div>
       <div class="pics">
         <div><img id="photo" alt="photo"><div class="label">Photo</div></div>
         <div><img id="cam" alt="Grad-CAM"><div class="label">Grad-CAM: where the model looked</div></div>
@@ -174,6 +175,8 @@ function show(r) {
   $('others').innerHTML = r.top.slice(1).map(t =>
     `<div><div class="row"><span>${t.name}</span><span>${pct(t.probability)}</span></div>
      <div class="bar"><div style="width:${pct(t.probability)}"></div></div></div>`).join('');
+  $('calib').textContent = r.temperature && r.temperature !== 1
+    ? `Calibrated confidence (temperature scaling, T = ${r.temperature.toFixed(2)})` : 'Raw confidence (not calibrated)';
   $('used').textContent = r.num_photos > 1
     ? `Average of ${r.num_accepted} accepted photo(s). Heatmap shows the first one.` : '';
   $('photo').src = r.photo_url;
